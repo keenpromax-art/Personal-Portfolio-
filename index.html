@@ -62,11 +62,16 @@
   <div class="shell">
     <div class="block-head">
       <h2>Selected coverage</h2>
-      <div class="folio"><b>SC</b> / Seven names, five live to click</div>
+      <div class="folio"><b>SC</b> / Eight names, five live to click</div>
     </div>
     <p class="lede">Every entry below is real. Five are live right now; the rest are repos or in-browser demonstrations. Click any line for the full file.</p>
+    <div class="spotlight" id="spotlight">
+      <span class="spotlight-label">Now filing</span>
+      <button class="spotlight-view" id="spotlightView" type="button" aria-label="Open featured project"><span class="spotlight-window" aria-live="off"><span class="spotlight-track" id="spotlightTrack"></span></span></button>
+      <button class="spotlight-next" id="spotlightNext" type="button" aria-label="Show next project">Next <span aria-hidden="true">↓</span></button>
+    </div>
     <div class="screen-row">
-      <div class="count-note">Showing <b><span id="visibleCount">7</span> / 7</b></div>
+      <div class="count-note">Showing <b><span id="visibleCount">8</span> / 8</b></div>
       <div class="filter-list" aria-label="Screen by sector">
         <button class="filter active" data-filter="all">All</button>
         <button class="filter" data-filter="github">GitHub</button>
@@ -223,6 +228,7 @@
 
 <script>
 const projects = [
+  { id: 15, title: "Zeta — Vision Chat", category: "github", desc: "An image-first AI workspace: paste a screenshot or workbook and keep working with it in one chat. Live finance lookups, exact spreadsheet answers and downloadable Excel models. Open source.", catLabel: "AI / Web App", tech: "HTML · TypeScript · Cloudflare Workers", image: "zeta", repo: "https://github.com/keenpromax-art/Zeta", longDesc: "Zeta is a vision-first AI assistant where the image is part of the conversation, not a separate upload step. Paste a report page, diagram or screenshot and the answer continues from it in the same thread. Beyond vision, Zeta reads uploaded Excel workbooks and PDFs, profiles every table, computes exact answers with a quoted provenance line, and runs a two-pass deep analysis across several tables. In plain language it pulls live Yahoo Finance data for any global ticker, compares companies side by side, runs peer analysis over a bundled 56,971-ticker index, and builds downloadable .xlsx deliverables — statements, DCF, three-statement operating models and comps — with editable assumptions, valuation ranges and a Monte Carlo sheet. Streaming markdown and LaTeX, multiple providers with failover, JSON mode, ticker autocomplete, and a local direct-API path round out the app. Zero-build single-file frontend with a Cloudflare Workers relay; open source at github.com/keenpromax-art/Zeta." },
   { id: 2, title: "IDTS", category: "python", desc: "Python-based system updated recently.", catLabel: "Automation / Python", tech: "Python · Updated 19 hours ago" },
   { id: 3, title: "Nexus-Chat", category: "website", desc: "HTML chat interface built last week.", catLabel: "Chat / Website", tech: "HTML · Updated last week", image: "nexus-chat", url: "https://nexus-chat-473.pages.dev/", longDesc: "Nexus Chat is an AI chat interface that lets you start conversations with topics from your personal library. Built with HTML, it features a dark, focused interface with topic cards for quick access to your knowledge base — from macroeconomics to hypothesis testing and market fluctuations. The message input at the bottom lets you chat with Nexus directly, with topic navigation and mastery tracking." },
   { id: 4, title: "Bullion-Board", category: "github", desc: "A Bloomberg-style NSE terminal — live quotes, F&O breadth, technicals, historical returns, a macro deck and AI reads. 209 F&O names scanned top/bottom every session. Live now.", catLabel: "Finance / Terminal", tech: "TypeScript · NSE · F&O", image: "bullion-board", url: "https://bullion-board.vercel.app/", longDesc: "Bullion-Board is a Bloomberg-style web trading terminal for Indian equities — a 4-panel quant workspace running 86 analytics desks: technicals (RSI/ADX/Sharpe/max drawdown), live NSE option chains with Greeks, PCR and max pain, historical returns with growth-of-₹100 and underwater curves, a macro deck with global markets, company dossier, quant screener, option chain, pairs trade workbench, sentiment desk and an embedded conversational AI analyst per desk. Real-time data pipelines for Indian equities, a touch-first mobile companion (Bullion Droid), and 93+ functions in the directory. Live at bullion-board.vercel.app." },
@@ -274,7 +280,7 @@ function openProject(p, i) {
   document.getElementById("modalTech").textContent = p.tech;
   document.getElementById("modalFileNo").textContent = "No. " + pad((i ?? 0) + 1);
   const techEl = document.getElementById("modalTech");
-  if (p.url) techEl.innerHTML = `${p.tech} &nbsp;·&nbsp; <a href="${p.url}" target="_blank" rel="noopener">Visit live site ↗</a>${p.repo ? ` &nbsp;·&nbsp; <a href="${p.repo}" target="_blank" rel="noopener">Repo ↗</a>` : ''}`;
+  if (p.url || p.repo) techEl.innerHTML = `${p.tech} &nbsp;·&nbsp; ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">Visit live site ↗</a>` : ''}${p.url && p.repo ? ' &nbsp;·&nbsp; ' : ''}${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Repo ↗</a>` : ''}`;
   const modalImage = document.getElementById("modalImage");
   if (p.image) {
     modalImage.innerHTML = `<img src="assets/projects/${p.image}.png" alt="${p.title}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',textContent:'${p.title}'}))">`;
@@ -317,6 +323,55 @@ filters.forEach(btn => btn.addEventListener("click", () => {
 }));
 
 render();
+
+/* Featured-project ticker */
+(function () {
+  const spotlight = document.getElementById("spotlight");
+  const view = document.getElementById("spotlightView");
+  const track = document.getElementById("spotlightTrack");
+  const next = document.getElementById("spotlightNext");
+  if (!spotlight || !view || !track || !next) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0, timer = null, roll = null;
+
+  function row(p) {
+    const el = document.createElement("span");
+    el.className = "spotlight-item";
+    el.textContent = p.title;
+    return el;
+  }
+  function paint() {
+    track.classList.add("instant");
+    track.replaceChildren(row(projects[index]), row(projects[(index + 1) % projects.length]));
+    track.classList.remove("rolling");
+    void track.offsetWidth;
+    track.classList.remove("instant");
+    view.setAttribute("aria-label", "Open " + projects[index].title);
+  }
+  function advance() {
+    if (roll) clearTimeout(roll);
+    index = (index + 1) % projects.length;
+    track.classList.add("rolling");
+    roll = setTimeout(paint, reduce.matches ? 0 : 280);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    stop();
+    if (reduce.matches || document.hidden || spotlight.matches(":hover") || spotlight.contains(document.activeElement)) return;
+    timer = setInterval(advance, 3500);
+  }
+
+  view.addEventListener("click", () => openProject(projects[index], index));
+  next.addEventListener("click", () => { advance(); start(); });
+  spotlight.addEventListener("mouseenter", stop);
+  spotlight.addEventListener("mouseleave", start);
+  spotlight.addEventListener("focusin", stop);
+  spotlight.addEventListener("focusout", start);
+  document.addEventListener("visibilitychange", start);
+  reduce.addEventListener("change", () => { paint(); start(); });
+  paint();
+  start();
+})();
 
 /* Mobile menu */
 const menuToggle = document.getElementById("menuToggle");
