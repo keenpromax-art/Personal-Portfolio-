@@ -182,6 +182,12 @@ Radius strategy is "ruled, not rounded": 2px (`rounded.sm`) on the rare soft con
 - **Shape:** Full-width ruled rows, 1px line-soft separators, no cards. Index numeral in mono, name in Spectral 600, thesis in Spectral at 15px Ink 2, action in Archivo caps with a red LIVE tag or ghost FILE tag.
 - **Hover:** Paper 2 wash; action arrow translates 3px; live tags stay red.
 
+### Résumé pages (figures, experience, ledger, skills)
+- **Key figures strip:** 3px double rule above, 1px ink rule below; large Spectral 600 lining numerals over a 12px Archivo label, separated by hairlines. Six across, then three, then two.
+- **Post entry:** Mono margin column (dates, employer, place), Spectral role headline, one italic result line, then notes grouped under Archivo sub-labels on hairlines. Exhibits sit in a right-hand column on wide screens.
+- **Exhibit bars:** Flat Ink 2 bars with text labels and mono values. House Red marks only the one bar that carries the verdict.
+- **Education ledger / skills matrix:** Ruled columns split by hairlines, no containers; credential IDs and CGPA in Plex Mono.
+
 ### Tags / chips
 - **Style:** House Red fill, Paper text, Archivo 700 11px caps (LIVE); ghost variant (transparent, 1px line, Ink 2 text) for FILE/repo entries. Radius 0.
 
