@@ -26,7 +26,7 @@ Static single-page site (index.html) plus a full interactive Excel-model page (e
 
 ## Capabilities and Constraints
 
-- Confirmed functionality to preserve: project grid with filters and detail modal; excel.html with live recalculation (ExcelJS + HyperFormula), editing toggle, formula bar, undo/redo, scenario switching, download of original model; real live links (bullion-board.vercel.app, SAR Cloud Run app, nexus-chat-473.pages.dev); APOLLOHOSP.NS financial model served as a public asset.
+- Confirmed functionality to preserve: project grid with filters and detail modal; excel.html with live recalculation (ExcelJS + HyperFormula), editing toggle, formula bar, undo/redo, scenario switching, download of original model; real live links (bullion-board.vercel.app, SAR Vercel app, nexus-chat-473.pages.dev); APOLLOHOSP.NS financial model served as a public asset.
 - Stack: plain static HTML/CSS/JS, no build step, no frameworks.
 - Copy and facts remain the owner's to edit — no invented credentials, clients, testimonials, or metrics may be fabricated in any redesign.
 - Assets referenced from `assets/projects/` and `assets/excel/` must keep working; files under assets/excel/ are publicly downloadable by design.
@@ -38,7 +38,7 @@ Static single-page site (index.html) plus a full interactive Excel-model page (e
 
 ## Evidence on Hand
 
-- Live deployed projects: Bullion-Board (https://bullion-board.vercel.app/), SAR — Equity Research (https://sar-378070319461.asia-south1.run.app/), Nexus-Chat (https://nexus-chat-473.pages.dev/).
+- Live deployed projects: Bullion-Board (https://bullion-board.vercel.app/), SAR — Equity Research (https://sar-beige.vercel.app/), Nexus-Chat (https://nexus-chat-473.pages.dev/).
 - In-browser Apollo Hospitals (APOLLOHOSP.NS) financial model at excel.html (assets/excel/APOLLOHOSP.NS_financial_model.xlsx).
 - Project screenshots in assets/projects/ (bullion-board.png, sar-research.png, nexus-chat.png).
 - Service and thought imagery are still placeholders. The portrait is real photography (assets/portrait.jpg).
