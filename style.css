@@ -276,8 +276,8 @@ section.block{padding-block:clamp(44px,6vw,88px);border-bottom:1px solid var(--l
 .resume-meta{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0;border-top:1px solid var(--line-soft);padding-top:14px}
 .resume-actions{display:flex;gap:12px;flex-wrap:wrap}
 .resume-fine{font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted);margin:0}
-.resume-fine a{color:var(--red);border-bottom:1px solid var(--red)}
-.resume-fine a:hover{color:var(--red-deep);border-bottom-color:var(--red-deep)}
+.resume-fine a,.analyst-body a{color:var(--red);border-bottom:1px solid var(--red)}
+.resume-fine a:hover,.analyst-body a:hover{color:var(--red-deep);border-bottom-color:var(--red-deep)}
 
 /* ===== Engagement (contact) â€” ink endnote ===== */
 .endnote{background:var(--ink);color:var(--paper);padding-block:clamp(48px,7vw,96px)}
